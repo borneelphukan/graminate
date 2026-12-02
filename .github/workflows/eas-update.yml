@@ -50,6 +50,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Configure EAS project
+        working-directory: ./apps/mobile
+        env:
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+        run: |
+          if [ -n "$EAS_PROJECT_ID" ]; then
+            eas init --id "$EAS_PROJECT_ID" --non-interactive --force
+          else
+            eas init --account borneelphukan --non-interactive --force
+          fi
+
       - name: Publish EAS Update
         working-directory: ./apps/mobile
         run: |
