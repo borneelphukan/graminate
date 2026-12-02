@@ -48,30 +48,6 @@ const PlatformLayout = ({ children }: Props) => {
         section: "Dashboard",
         path: `/${userId}`,
       },
-      {
-        icon: "contacts",
-        label: t("crm"),
-        section: "CRM",
-        basePath: `/${userId}/crm`,
-        subItems: [
-          {
-            label: t("contacts"),
-            path: `/${userId}/crm?view=contacts`,
-          },
-          {
-            label: t("companies"),
-            path: `/${userId}/crm?view=companies`,
-          },
-          {
-            label: t("contracts"),
-            path: `/${userId}/crm?view=contracts`,
-          },
-          {
-            label: t("projects"),
-            path: `/${userId}/crm?view=tasks`,
-          },
-        ],
-      },
     ];
 
     if (userType === "Producer") {
@@ -155,10 +131,7 @@ const PlatformLayout = ({ children }: Props) => {
             label: t("loans"),
             path: `/${userId}/finance_loans`,
           },
-          {
-            label: t("receipts"),
-            path: `/${userId}/finance_receipts`,
-          },
+
         ],
       },
       {

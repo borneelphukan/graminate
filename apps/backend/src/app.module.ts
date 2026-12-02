@@ -9,7 +9,6 @@ import { PasswordModule } from './password/password.module';
 import { AdminModule } from './admin/admin.module';
 import { FinanceModule } from './finance/finance.module';
 import { CattleModule } from './cattle/cattle.module';
-import { CRMModule } from './crm/crm.module';
 import { PoultryModule } from './poultry/poultry.module';
 import { BeeKeepingModule } from './bee-keeping/bee-keeping.module';
 import { EmployeesModule } from './employees/employees.module';
@@ -33,7 +32,6 @@ import { EmailVerificationModule } from './email-verification/email-verification
     ]),
     UserModule,
     OtpModule,
-    CRMModule,
     PoultryModule,
     CattleModule,
     BeeKeepingModule,

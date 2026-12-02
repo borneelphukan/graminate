@@ -8,7 +8,6 @@ import { PAGINATION_ITEMS, POULTRY_EXPENSE_CONFIG } from "@/constants/options";
 import axiosInstance from "@/lib/utils/axiosInstance";
 import FlockForm from "@/components/form/poultry/FlockForm";
 import { useTableActions } from "@/hooks/useTableActions";
-import TaskBoard from "@/components/tasks/TaskBoard";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
 
 
@@ -364,21 +363,6 @@ const Poultry = () => {
               <WarehouseWidget serviceName="Poultry" />
             </div>
           )}
-        </section>
-
-        {/* Projects Section */}
-        <section className="flex flex-col gap-6 pt-8 border-t border-gray-400 dark:border-gray-700">
-          <div>
-            <h2 className="text-2xl font-bold text-dark dark:text-light tracking-tight">
-              Your Poultry Tasks
-            </h2>
-            <p className="text-sm text-dark dark:text-light mt-1">
-              All your poultry tasks visualized
-            </p>
-          </div>
-          <div className="bg-gray-50/50 dark:bg-gray-900/30 rounded-3xl p-6 border border-gray-400 dark:border-gray-800">
-            <TaskBoard projectTitle="Poultry" userId={parsedUserId as string} />
-          </div>
         </section>
 
         {isSidebarOpen && (

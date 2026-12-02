@@ -4,7 +4,6 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import { startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import PlatformLayout from "@/layout/PlatformLayout";
-import TaskBoard from "@/components/tasks/TaskBoard";
 import { useTableActions } from "@/hooks/useTableActions";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
 import { PAGINATION_ITEMS } from "@/constants/options";
@@ -397,21 +396,6 @@ const Apiculture = () => {
               <WarehouseWidget serviceName="Apiculture" />
             </div>
           )}
-        </section>
-
-        {/* Projects Section */}
-        <section className="flex flex-col gap-6">
-          <div>
-            <h2 className="text-2xl font-bold text-dark dark:text-light tracking-tight">
-              Your Apiculture Tasks
-            </h2>
-            <p className="text-sm text-dark dark:text-light mt-1">
-              All your apiculture tasks visualized
-            </p>
-          </div>
-          <div className="rounded-3xl p-6 border border-gray-400 dark:border-gray-700 shadow-xs">
-             <TaskBoard projectTitle="Apiculture" userId={parsedUserId as string} />
-          </div>
         </section>
 
         {isSidebarOpen && (

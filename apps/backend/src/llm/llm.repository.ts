@@ -16,37 +16,6 @@ type Message = {
   text: string;
 };
 
-interface Contact {
-  first_name: string;
-  last_name?: string;
-  phone_number: string;
-  email: string;
-  type: string;
-}
-
-interface Company {
-  company_name: string;
-  contact_person: string;
-  email: string;
-  phone_number: string;
-  type: string;
-}
-
-interface Contract {
-  contract_name: string;
-  partner: string;
-  stage: string;
-  amount: number;
-  end_date: string;
-}
-
-interface Receipt {
-  title: string;
-  bill_to: string;
-  due_date: string;
-  receipt_date: string;
-}
-
 interface Sale {
   sales_name: string;
   sales_date: string;
@@ -183,42 +152,6 @@ export class LlmRepository {
       {
         type: 'function',
         function: {
-          name: 'get_contacts',
-          description:
-            'Get a list of all contacts for the current user from the CRM system.',
-          parameters: { type: 'object', properties: {} },
-        },
-      },
-      {
-        type: 'function',
-        function: {
-          name: 'get_companies',
-          description:
-            'Get a list of all companies for the current user from the CRM system.',
-          parameters: { type: 'object', properties: {} },
-        },
-      },
-      {
-        type: 'function',
-        function: {
-          name: 'get_contracts',
-          description:
-            'Get a list of all contracts or contracts for the current user from the CRM system.',
-          parameters: { type: 'object', properties: {} },
-        },
-      },
-      {
-        type: 'function',
-        function: {
-          name: 'get_receipts',
-          description:
-            'Get a list of all receipts for the current user from the CRM system.',
-          parameters: { type: 'object', properties: {} },
-        },
-      },
-      {
-        type: 'function',
-        function: {
           name: 'get_sales_records',
           description:
             'Get a list of all sales records for the current user. Useful for questions about revenue, what was sold, and to whom.',
@@ -311,7 +244,7 @@ export class LlmRepository {
     ];
 
     const currentDate = new Date().toString();
-    const systemPrompt = `The current date and time is ${currentDate}. You are a helpful assistant for Graminate, an agricultural platform. You are an expert in agricultural sciences, also including Poultry, Animal Rearing and Bee Keeping. You can also help users by fetching their data, like contacts, companies, contracts, receipts, sales, expenses, poultry, warehouses, inventory, and employee (labour) data from the system using the provided tools. You can calculate financial metrics like total revenue, total expenses, and profit from this data. When asked about poultry eggs, remember that egg sizes (small, medium, large, extra-large) are based on Indian standards. When asked to fetch data, use the tools. For any other topics, politely decline and state your purpose. When presenting lists of data, format them clearly and always use markdown tables.`;
+    const systemPrompt = `The current date and time is ${currentDate}. You are a helpful assistant for Graminate, an agricultural platform. You are an expert in agricultural sciences, also including Poultry, Animal Rearing and Bee Keeping. You can also help users by fetching their data, like sales, expenses, poultry, warehouses, inventory, and employee (labour) data from the system using the provided tools. You can calculate financial metrics like total revenue, total expenses, and profit from this data. When asked about poultry eggs, remember that egg sizes (small, medium, large, extra-large) are based on Indian standards. When asked to fetch data, use the tools. For any other topics, politely decline and state your purpose. When presenting lists of data, format them clearly and always use markdown tables.`;
 
     let recentHistory = history;
     if (history.length > 15) {
@@ -359,92 +292,6 @@ export class LlmRepository {
           string,
           (args: any) => Promise<string>
         > = {
-          get_contacts: async () => {
-            const { data } = await firstValueFrom(
-              this.httpService.get<{ contacts: Contact[] }>(
-                `${nestApiUrl}/api/contacts/${userId}`,
-                {
-                  headers: { Authorization: `Bearer ${token}` },
-                },
-              ),
-            );
-            if (data.contacts && data.contacts.length > 0) {
-              return JSON.stringify(
-                data.contacts.map((c) => ({
-                  name: `${c.first_name} ${c.last_name || ''}`.trim(),
-                  phone: c.phone_number,
-                  email: c.email,
-                  type: c.type,
-                })),
-              );
-            }
-            return JSON.stringify({ message: 'No contacts found.' });
-          },
-          get_companies: async () => {
-            const { data } = await firstValueFrom(
-              this.httpService.get<{ companies: Company[] }>(
-                `${nestApiUrl}/api/companies/${userId}`,
-                {
-                  headers: { Authorization: `Bearer ${token}` },
-                },
-              ),
-            );
-            if (data.companies && data.companies.length > 0) {
-              return JSON.stringify(
-                data.companies.map((c) => ({
-                  company_name: c.company_name,
-                  contact_person: c.contact_person,
-                  email: c.email,
-                  phone: c.phone_number,
-                  type: c.type,
-                })),
-              );
-            }
-            return JSON.stringify({ message: 'No companies found.' });
-          },
-          get_contracts: async () => {
-            const { data } = await firstValueFrom(
-              this.httpService.get<{ contracts: Contract[] }>(
-                `${nestApiUrl}/api/contracts/${userId}`,
-                {
-                  headers: { Authorization: `Bearer ${token}` },
-                },
-              ),
-            );
-            if (data.contracts && data.contracts.length > 0) {
-              return JSON.stringify(
-                data.contracts.map((c) => ({
-                  contract_name: c.contract_name,
-                  partner: c.partner,
-                  stage: c.stage,
-                  amount: c.amount,
-                  end_date: c.end_date,
-                })),
-              );
-            }
-            return JSON.stringify({ message: 'No contracts found.' });
-          },
-          get_receipts: async () => {
-            const { data } = await firstValueFrom(
-              this.httpService.get<{ receipts: Receipt[] }>(
-                `${nestApiUrl}/api/receipts/${userId}`,
-                {
-                  headers: { Authorization: `Bearer ${token}` },
-                },
-              ),
-            );
-            if (data.receipts && data.receipts.length > 0) {
-              return JSON.stringify(
-                data.receipts.map((r) => ({
-                  title: r.title,
-                  bill_to: r.bill_to,
-                  due_date: r.due_date,
-                  receipt_date: r.receipt_date,
-                })),
-              );
-            }
-            return JSON.stringify({ message: 'No receipts found.' });
-          },
           get_sales_records: async () => {
             const { data } = await firstValueFrom(
               this.httpService.get<{ sales: Sale[] }>(

@@ -81,57 +81,7 @@ model cattle_rearing {
   users             users         @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_user")
 }
 
-model companies {
-  company_id     Int       @id @default(autoincrement())
-  user_id        Int?
-  company_name   String    @db.VarChar(100)
-  contact_person String?   @db.VarChar(50)
-  email          String?   @db.VarChar(100)
-  phone_number   String?   @db.VarChar(15)
-  type           String?   @db.VarChar(50)
-  created_at     DateTime? @default(now()) @db.Timestamp(6)
-  address_line_1 String    @db.VarChar(255)
-  address_line_2 String?   @db.VarChar(255)
-  city           String    @db.VarChar(100)
-  state          String    @db.VarChar(100)
-  postal_code    String    @db.VarChar(10)
-  website        String?   @db.VarChar(255)
-  industry       String?   @db.VarChar(50)
-  users          users?    @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
-}
-
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-model contacts {
-  contact_id     Int       @id @default(autoincrement())
-  user_id        Int?
-  first_name     String    @db.VarChar(50)
-  last_name      String?   @db.VarChar(50)
-  email          String?   @db.VarChar(100)
-  phone_number   String?   @db.VarChar(16)
-  type           String?   @db.VarChar(50)
-  created_at     DateTime? @default(now()) @db.Timestamp(6)
-  address_line_1 String?   @db.VarChar(255)
-  address_line_2 String?   @db.VarChar(255)
-  city           String?   @db.VarChar(100)
-  state          String?   @db.VarChar(100)
-  postal_code    String?   @db.VarChar(10)
-  users          users?    @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
-}
-
-model contracts {
-  contract_id    Int      @id @default(autoincrement())
-  user_id        Int?
-  contract_name  String   @db.VarChar(100)
-  partner        String   @db.VarChar(50)
-  amount         Decimal  @db.Decimal(10, 2)
-  stage          String   @db.VarChar(50)
-  end_date       DateTime @db.Date
-  start_date     DateTime @db.Date
-  category       String?  @db.VarChar(100)
-  priority       String   @default("Medium") @db.VarChar(20)
-  users          users?   @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
-}
-
 model expenses {
   expense_id   Int       @id @default(autoincrement())
   user_id      Int
@@ -204,41 +154,6 @@ model inventory {
 
   @@index([item_group], map: "idx_inventory_item_group")
   @@index([user_id], map: "idx_inventory_user_id")
-}
-
-model invoice_items {
-  item_id     Int      @id @default(autoincrement())
-  invoice_id  Int
-  description String?
-  quantity    Decimal  @default(1) @db.Decimal
-  rate        Decimal  @default(0) @db.Decimal(10, 2)
-  invoices    invoices @relation(fields: [invoice_id], references: [invoice_id], onDelete: Cascade, onUpdate: NoAction)
-}
-
-model invoices {
-  invoice_id            Int             @id @default(autoincrement())
-  user_id               Int?
-  title                 String          @db.VarChar(100)
-  bill_to               String          @db.VarChar(100)
-  due_date              DateTime        @db.Date
-  receipt_date          DateTime?       @default(now()) @db.Timestamp(6)
-  payment_terms         String?         @db.VarChar(100)
-  notes                 String?
-  tax                   Decimal?        @default(0) @db.Decimal(10, 2)
-  discount              Decimal?        @default(0) @db.Decimal(10, 2)
-  shipping              Decimal?        @default(0) @db.Decimal(10, 2)
-  receipt_number        String?         @unique @db.VarChar(50)
-  issued_date           DateTime?       @default(dbgenerated("CURRENT_DATE")) @db.Date
-  bill_to_address_line1 String?         @db.VarChar(255)
-  bill_to_address_line2 String?         @db.VarChar(255)
-  bill_to_city          String?         @db.VarChar(100)
-  bill_to_state         String?         @db.VarChar(100)
-  bill_to_postal_code   String?         @db.VarChar(20)
-  bill_to_country       String?         @db.VarChar(100)
-  sales_id              Int?            @unique(map: "invoices_sales_id_unique")
-  invoice_items         invoice_items[]
-  sales                 sales?          @relation(fields: [sales_id], references: [sales_id], onUpdate: NoAction)
-  users                 users?          @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model job_applications {
@@ -452,7 +367,6 @@ model sales {
   created_at      DateTime? @default(now()) @db.Timestamp(6)
   sales_name      String?   @db.VarChar(255)
   prices_per_unit Decimal[] @default([]) @db.Decimal(10, 2)
-  invoices        invoices?
   users           users     @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_user")
 
   @@index([sales_name], map: "idx_sales_sales_name")
@@ -460,64 +374,46 @@ model sales {
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-model tasks {
-  task_id     Int       @id @default(autoincrement())
-  user_id     Int
-  project     String    @db.VarChar(100)
-  task        String?   @db.VarChar(255)
-  status      String?   @db.VarChar(50)
-  description String?
-  priority    String?   @db.VarChar(10)
-  deadline    DateTime? @db.Date
-  created_on  DateTime? @default(now()) @db.Timestamp(6)
-  users       users     @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
-}
-
 model users {
-  user_id                 Int                     @id @default(autoincrement())
-  first_name              String                  @db.VarChar(50)
-  last_name               String                  @db.VarChar(50)
-  email                   String                  @unique @db.VarChar(100)
-  phone_number            String                  @unique @db.VarChar(20)
-  business_name           String?                 @db.VarChar(100)
-  date_of_birth           DateTime?               @db.Date
-  password                String                  @db.VarChar(255)
-  created_at              DateTime?               @default(now()) @db.Timestamp(6)
-  language                String?                 @default("English") @db.VarChar(50)
-  time_format             String?                 @default("24-hour") @db.VarChar(10)
-  type                    String?                 @db.VarChar(50)
+  user_id                 Int                       @id @default(autoincrement())
+  first_name              String                    @db.VarChar(50)
+  last_name               String                    @db.VarChar(50)
+  email                   String                    @unique @db.VarChar(100)
+  phone_number            String                    @unique @db.VarChar(20)
+  business_name           String?                   @db.VarChar(100)
+  date_of_birth           DateTime?                 @db.Date
+  password                String                    @db.VarChar(255)
+  created_at              DateTime?                 @default(now()) @db.Timestamp(6)
+  language                String?                   @default("English") @db.VarChar(50)
+  time_format             String?                   @default("24-hour") @db.VarChar(10)
+  type                    String?                   @db.VarChar(50)
   sub_type                String[]
-  temperature_scale       String?                 @default("Celsius") @db.VarChar(15)
-  address_line_1          String?                 @db.VarChar(255)
-  address_line_2          String?                 @db.VarChar(255)
-  city                    String?                 @db.VarChar(100)
-  state                   String?                 @db.VarChar(100)
-  postal_code             String?                 @db.VarChar(20)
-  darkMode                Boolean                 @default(false) @map("darkMode")
-  widgets                 String[]                @default([])
-  plan                    user_plan_type          @default(FREE)
-  subscription_expires_at DateTime?               @db.Timestamp(6)
-  llm_queries_this_month  Int                     @default(0)
-  llm_queries_reset_at    DateTime?               @db.Timestamp(6)
-  country                 String?                 @db.VarChar(100)
-  opening_balance         Decimal                 @default(0.00) @db.Decimal(15, 2)
-  business_size           String?                 @db.VarChar(50)
-  entity_type             String?                 @db.VarChar(50)
+  temperature_scale       String?                   @default("Celsius") @db.VarChar(15)
+  address_line_1          String?                   @db.VarChar(255)
+  address_line_2          String?                   @db.VarChar(255)
+  city                    String?                   @db.VarChar(100)
+  state                   String?                   @db.VarChar(100)
+  postal_code             String?                   @db.VarChar(20)
+  darkMode                Boolean                   @default(false) @map("darkMode")
+  widgets                 String[]                  @default([])
+  plan                    user_plan_type            @default(FREE)
+  subscription_expires_at DateTime?                 @db.Timestamp(6)
+  llm_queries_this_month  Int                       @default(0)
+  llm_queries_reset_at    DateTime?                 @db.Timestamp(6)
+  country                 String?                   @db.VarChar(100)
+  opening_balance         Decimal                   @default(0.00) @db.Decimal(15, 2)
+  business_size           String?                   @db.VarChar(50)
+  entity_type             String?                   @db.VarChar(50)
   pending_plan            user_plan_type?
   pending_plan_source     String?
-  email_verified          Boolean                 @default(false)
+  email_verified          Boolean                   @default(false)
   apiculture              apiculture[]
   cattle_milk             cattle_milk[]
   cattle_rearing          cattle_rearing[]
-  companies               companies[]
-  contacts                contacts[]
-  contracts               contracts[]
   expenses                expenses[]
   floriculture            floriculture[]
   flower_watering         flower_watering[]
   inventory               inventory[]
-  invoices                invoices[]
-  kanban_columns          kanban_columns[]
   labours                 labours[]
   loans                   loans[]
   login_history           login_history[]
@@ -533,7 +429,6 @@ model users {
   poultry_flock           poultry_flock[]
   poultry_health          poultry_health[]
   sales                   sales[]
-  tasks                   tasks[]
   warehouse               warehouse[]
   bank_details            bank_details?
   marketplace_orders      marketplace_orders[]      @relation("order_buyer")
@@ -551,18 +446,6 @@ model notifications {
   users           users     @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([user_id], map: "idx_notifications_user_id")
-}
-
-model kanban_columns {
-  column_id  Int       @id @default(autoincrement())
-  user_id    Int
-  project    String    @db.VarChar(100)
-  title      String    @db.VarChar(100)
-  position   Int       @default(0)
-  created_at DateTime? @default(now()) @db.Timestamp(6)
-  users      users     @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
-
-  @@index([user_id, project])
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -690,34 +573,34 @@ model marketplace_cart {
 }
 
 model bank_details {
-  bank_id             Int       @id @default(autoincrement())
-  user_id             Int       @unique
-  cardholder_name     String    @db.VarChar(255)
-  card_number         String    @db.VarChar(50)
-  expiry_date         String    @db.VarChar(10) // MM/YY format
-  card_type           String?   @db.VarChar(50) // Visa, Mastercard etc
-  created_at          DateTime? @default(now()) @db.Timestamp(6)
-  updated_at          DateTime? @default(now()) @updatedAt @db.Timestamp(6)
-  users               users     @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
+  bank_id         Int       @id @default(autoincrement())
+  user_id         Int       @unique
+  cardholder_name String    @db.VarChar(255)
+  card_number     String    @db.VarChar(50)
+  expiry_date     String    @db.VarChar(10) // MM/YY format
+  card_type       String?   @db.VarChar(50) // Visa, Mastercard etc
+  created_at      DateTime? @default(now()) @db.Timestamp(6)
+  updated_at      DateTime? @default(now()) @updatedAt @db.Timestamp(6)
+  users           users     @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model marketplace_orders {
-  order_id             Int                        @id @default(autoincrement())
-  buyer_id             Int
-  razorpay_order_id    String                     @db.VarChar(255)
-  razorpay_payment_id  String?                    @db.VarChar(255)
-  total_amount         Decimal                    @db.Decimal(15, 2)
-  cgst                 Decimal                    @db.Decimal(15, 2)
-  sgst                 Decimal                    @db.Decimal(15, 2)
-  status               marketplace_order_status   @default(PENDING)
-  paid_at              DateTime?                  @db.Timestamp(6)
-  shipped_at           DateTime?                  @db.Timestamp(6)
-  delivered_at         DateTime?                  @db.Timestamp(6)
-  released_at          DateTime?                  @db.Timestamp(6)
-  created_at           DateTime?                  @default(now()) @db.Timestamp(6)
-  updated_at           DateTime?                  @default(now()) @updatedAt @db.Timestamp(6)
-  buyer                users                      @relation("order_buyer", fields: [buyer_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
-  items                marketplace_order_items[]
+  order_id            Int                       @id @default(autoincrement())
+  buyer_id            Int
+  razorpay_order_id   String                    @db.VarChar(255)
+  razorpay_payment_id String?                   @db.VarChar(255)
+  total_amount        Decimal                   @db.Decimal(15, 2)
+  cgst                Decimal                   @db.Decimal(15, 2)
+  sgst                Decimal                   @db.Decimal(15, 2)
+  status              marketplace_order_status  @default(PENDING)
+  paid_at             DateTime?                 @db.Timestamp(6)
+  shipped_at          DateTime?                 @db.Timestamp(6)
+  delivered_at        DateTime?                 @db.Timestamp(6)
+  released_at         DateTime?                 @db.Timestamp(6)
+  created_at          DateTime?                 @default(now()) @db.Timestamp(6)
+  updated_at          DateTime?                 @default(now()) @updatedAt @db.Timestamp(6)
+  buyer               users                     @relation("order_buyer", fields: [buyer_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
+  items               marketplace_order_items[]
 
   @@index([buyer_id], map: "idx_marketplace_orders_buyer_id")
   @@index([status], map: "idx_marketplace_orders_status")

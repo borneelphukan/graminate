@@ -40,7 +40,9 @@ export class AuthRepository {
     // Send OTP to user's email
     const otpResult = await this.otpService.sendOtp(email);
     if (otpResult.status !== 200) {
-      throw new Error(`Failed to send OTP: ${otpResult.data.error || 'Unknown error'}`);
+      throw new Error(
+        `Failed to send OTP: ${otpResult.data.error || 'Unknown error'}`,
+      );
     }
 
     // Return success with login_id (NO JWT yet)
@@ -60,7 +62,7 @@ export class AuthRepository {
   async loginVerify(email: string, otp: string, loginId: string) {
     // Phase 2: Verify OTP and issue JWT
     const otpResult = await this.otpService.verifyOtp(email, otp);
-    
+
     if (!otpResult.data.success) {
       throw new UnauthorizedException('Invalid OTP');
     }

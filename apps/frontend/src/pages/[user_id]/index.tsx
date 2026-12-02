@@ -10,7 +10,6 @@ import {
 } from "date-fns";
 
 import PlatformLayout from "@/layout/PlatformLayout";
-import Calendar from "@/components/ui/Calendar/Calendar";
 import FirstLoginModal from "@/components/modals/FirstLoginModal";
 import { Popup } from "@graminate/ui";
 import WidgetModal from "@/components/modals/WidgetModal";
@@ -18,7 +17,6 @@ import TrendGraph from "@/components/cards/finance/TrendGraph";
 import CompareGraph from "@/components/cards/finance/CompareGraph";
 import WorkingCapital from "@/components/cards/finance/WorkingCapital";
 import DebtAnalysis, { Loan } from "@/components/cards/finance/DebtAnalysis";
-import TaskManager from "@/components/cards/TaskManager";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
 
 import axiosInstance from "@/lib/utils/axiosInstance";
@@ -619,16 +617,8 @@ const Dashboard = () => {
 
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {widgets.includes("Task Calendar") && <Calendar />}
               {userData?.sub_type?.map((subType) => (
                 <React.Fragment key={subType}>
-                  {widgets.includes(`${subType} Task Manager`) &&
-                    numericUserId && (
-                      <TaskManager
-                        userId={numericUserId}
-                        projectType={subType}
-                      />
-                    )}
                   {widgets.includes(`${subType} Inventory Stock`) && userId && (
                     <WarehouseWidget
                       serviceName={subType}

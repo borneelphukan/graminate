@@ -9,7 +9,6 @@ import axiosInstance from "@/lib/utils/axiosInstance";
 import { useTableActions } from "@/hooks/useTableActions";
 import { useSubTypeFinancialData, DailyFinancialEntry } from "@/hooks/finance";
 import CattleForm from "@/components/form/CattleForm";
-import TaskBoard from "@/components/tasks/TaskBoard";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
 
 type View = "cattle";
@@ -353,21 +352,6 @@ const CattleRearing = () => {
               <WarehouseWidget serviceName="Cattle Rearing" />
             </div>
           )}
-        </section>
-
-        {/* Projects Section */}
-        <section className="flex flex-col gap-6 pt-8 border-t border-gray-400 dark:border-gray-700">
-          <div>
-            <h2 className="text-2xl font-bold text-dark dark:text-light tracking-tight">
-              Your Cattle Rearing Tasks
-            </h2>
-            <p className="text-sm text-dark dark:text-light mt-1">
-              All your cattle rearing tasks visualized
-            </p>
-          </div>
-          <div className="bg-gray-50/50 dark:bg-gray-900/30 rounded-3xl p-6 border border-gray-400 dark:border-gray-800">
-            <TaskBoard projectTitle="Cattle Rearing" userId={parsedUserId as string} />
-          </div>
         </section>
 
         {isSidebarOpen && (

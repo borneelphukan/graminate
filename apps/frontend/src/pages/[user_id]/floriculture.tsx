@@ -8,7 +8,6 @@ import { FLORICULTURE_EXPENSE_CONFIG } from "@/constants/options";
 import axiosInstance from "@/lib/utils/axiosInstance";
 import { useSubTypeFinancialData, DailyFinancialEntry } from "@/hooks/finance";
 import FloricultureForm, { FloricultureData } from "@/components/form/FloricultureForm";
-import TaskBoard from "@/components/tasks/TaskBoard";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
 import WaterCalendar from "@/components/floriculture/WaterCalendar";
 import FloricultureExplorer from "@/components/floriculture/FloricultureExplorer";
@@ -256,17 +255,6 @@ const Floriculture = () => {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="w-full">
             <WarehouseWidget serviceName="Floriculture" />
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-2">
-          <div>
-            <h2 className="text-2xl font-bold text-dark dark:text-light tracking-tight">
-              Task Manager
-            </h2>
-          </div>
-          <div className="bg-gray-50/50 dark:bg-gray-900/30 rounded-3xl p-6 border border-gray-400 dark:border-gray-800">
-            <TaskBoard projectTitle="Floriculture" userId={parsedUserId as string} />
           </div>
         </section>
 

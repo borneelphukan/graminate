@@ -29,31 +29,6 @@ type ApiItem = {
   rate: number;
 };
 
-type ReceiptForNavigation = {
-  invoice_id: string;
-  title: string;
-  receipt_number: string;
-  total: number;
-  items: Array<ApiItem>;
-  paymentMethod?: "cash" | "card" | "other";
-  receipt_date: string;
-  bill_to: string;
-  payment_terms: string | null;
-  due_date: string;
-  notes: string | null;
-  tax: number;
-  discount: number;
-  shipping: number;
-  bill_to_address_line1: string | null;
-  bill_to_address_line2: string | null;
-  bill_to_city: string | null;
-  bill_to_state: string | null;
-  bill_to_postal_code: string | null;
-  bill_to_country: string | null;
-  user_id: number;
-  sales_id?: number;
-};
-
 type Props = {
   onRowClick?: (row: RowType) => void;
   data: TableData;
@@ -356,76 +331,7 @@ const SalesTable = ({
     setCurrentPage(1);
   };
 
-  const handleAddInvoiceClick = (saleId: number) => {
-    const userIdToUse = currentUserId || router.query.user_id;
-    const finalUserId = Array.isArray(userIdToUse)
-      ? userIdToUse[0]
-      : userIdToUse;
 
-    if (finalUserId) {
-      router.push({
-        pathname: `/${finalUserId}/crm`,
-        query: { view: "receipts", saleId: saleId },
-      });
-    } else {
-      console.error("User ID not found for navigation.");
-      setPopup({
-        isOpen: true,
-        title: "Error",
-        text: "Could not determine user. Please try again.",
-        variant: "error",
-      });
-    }
-  };
-
-  const handleViewReceiptClick = async (saleId: number) => {
-    const userIdToUse = currentUserId || router.query.user_id;
-    const finalUserId = Array.isArray(userIdToUse)
-      ? userIdToUse[0]
-      : userIdToUse;
-
-    if (!finalUserId) {
-      setPopup({
-        isOpen: true,
-        title: "Error",
-        text: "User ID not found.",
-        variant: "error",
-      });
-      return;
-    }
-
-    try {
-      const response = await axiosInstance.get<{
-        receipts: ReceiptForNavigation[];
-      }>(`/receipts/${finalUserId}`);
-      const receipts = response.data.receipts || [];
-      const linkedReceipt = receipts.find(
-        (receipt) => receipt.sales_id === saleId
-      );
-
-      if (linkedReceipt) {
-        router.push({
-          pathname: `/${finalUserId}/receipts/${linkedReceipt.invoice_id}`,
-          query: { data: JSON.stringify(linkedReceipt), user_id: finalUserId },
-        });
-      } else {
-        setPopup({
-          isOpen: true,
-          title: "Error",
-          text: "Could not find the linked receipt.",
-          variant: "error",
-        });
-      }
-    } catch (error) {
-      console.error("Error fetching receipt for sale:", saleId, error);
-      setPopup({
-        isOpen: true,
-        title: "Error",
-        text: "Failed to fetch receipt details.",
-        variant: "error",
-      });
-    }
-  };
 
   return (
     <div>
@@ -628,9 +534,6 @@ const SalesTable = ({
 
                 {row.map((cell, cellIndex) => {
                   if (data.columns[cellIndex] === "#") return null;
-                  const isInvoiceColumn = data.columns[cellIndex] === "Invoice";
-                  const saleId = row[0] as number;
-                  const invoiceCreated = cell === true || cell === "Yes";
 
                   return (
                     <td
@@ -644,26 +547,7 @@ const SalesTable = ({
                           : undefined
                       }
                     >
-                      {isInvoiceColumn && view === "sales" ? (
-                        invoiceCreated ? (
-                          <Button
-                            label="View Receipt"
-                            variant="ghost"
-                            onClick={() => {
-                              handleViewReceiptClick(saleId);
-                            }}
-                          />
-                        ) : (
-                          <Button
-                            label="Add Receipt"
-                            variant="secondary"
-                            size="sm"
-                            onClick={() => {
-                              handleAddInvoiceClick(saleId);
-                            }}
-                          />
-                        )
-                      ) : Array.isArray(cell) ? (
+                      {Array.isArray(cell) ? (
                         cell.join(", ")
                       ) : typeof cell === "boolean" ? (
                         cell ? (

@@ -14,7 +14,6 @@ interface WidgetModalProps {
 }
 
 const ALL_AVAILABLE_WIDGETS = [
-  { id: "Task Calendar", name: "Task Calendar", requiredSubType: null },
   { id: "Trend Graph", name: "Financial Trend Graph", requiredSubType: null },
   {
     id: "Compare Graph",
@@ -32,19 +31,9 @@ const ALL_AVAILABLE_WIDGETS = [
     requiredSubType: null,
   },
   {
-    id: "Poultry Task Manager",
-    name: "Poultry Task Manager",
-    requiredSubType: "Poultry",
-  },
-  {
     id: "Poultry Inventory Stock",
     name: "Poultry Storage & Inventory",
     requiredSubType: "Poultry",
-  },
-  {
-    id: "Apiculture Task Manager",
-    name: "Apiculture Task Manager",
-    requiredSubType: "Apiculture",
   },
   {
     id: "Apiculture Inventory Stock",
@@ -52,19 +41,9 @@ const ALL_AVAILABLE_WIDGETS = [
     requiredSubType: "Apiculture",
   },
   {
-    id: "Cattle Rearing Task Manager",
-    name: "Cattle Rearing Task Manager",
-    requiredSubType: "Cattle Rearing",
-  },
-  {
     id: "Cattle Rearing Inventory Stock",
     name: "Cattle Rearing Storage & Inventory",
     requiredSubType: "Cattle Rearing",
-  },
-  {
-    id: "Floriculture Task Manager",
-    name: "Floriculture Task Manager",
-    requiredSubType: "Floriculture",
   },
   {
     id: "Floriculture Inventory Stock",
