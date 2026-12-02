@@ -81,17 +81,17 @@ const ColumnContainer = ({
 
   return (
     <div
-      className={`bg-gray-500 dark:bg-gray-800 shadow-md rounded-lg p-3 w-full sm:w-[270px] flex-shrink-0 flex flex-col max-h-[calc(100vh-240px)] ${
+      className={`bg-gray-500 dark:bg-gray-800 shadow-md rounded-lg p-3 w-full sm:w-67.5 shrink-0 flex flex-col max-h-[calc(100vh-240px)] ${
         isOverlay ? "opacity-90 cursor-grabbing" : ""
       }`}
     >
       <div className="flex justify-between items-center mb-3 px-1">
-        <div className="flex items-center gap-2 flex-grow min-w-0">
+        <div className="flex items-center gap-2 grow min-w-0">
           {!editMode ? (
             <>
               <h2
                 title={column.title}
-                className="text-sm font-semibold dark:text-light cursor-pointer truncate flex-grow"
+                className="text-sm font-semibold dark:text-light cursor-pointer truncate grow"
                 onClick={() => !isOverlay && setEditMode(true)}
               >
                 {column.title}
@@ -125,7 +125,7 @@ const ColumnContainer = ({
         </div>
       </div>
 
-      <div className="flex-grow overflow-y-auto overflow-x-hidden space-y-3 mb-3 pr-1">
+      <div className="grow overflow-y-auto overflow-x-hidden space-y-3 mb-3 pr-1">
         {loading ? (
           Array.from({ length: 3 }).map((_, i) => (
             <KanbanCardSkeleton key={`skeleton-${i}`} />

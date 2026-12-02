@@ -468,7 +468,7 @@ const PlatformLayout = ({ children }: Props) => {
             expandTitle={t("expandSidebar")}
           />
 
-          <main className={`flex-1 p-6 overflow-y-auto transition-[margin] duration-300 ${isSidebarOpen ? "overflow-hidden" : ""} ${isCollapsed ? "lg:ml-[60px]" : "lg:ml-[230px]"}`}>
+          <main className={`flex-1 p-6 overflow-y-auto transition-[margin] duration-300 ${isSidebarOpen ? "overflow-hidden" : ""} ${isCollapsed ? "lg:ml-15" : "lg:ml-57.5"}`}>
             {children}
           </main>
         </div>

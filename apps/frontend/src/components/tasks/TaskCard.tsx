@@ -47,7 +47,7 @@ const TaskCard = ({
       }}
     >
       <div className="flex justify-between items-start">
-        <p className="text-sm font-medium dark:text-light mr-2 break-words">
+        <p className="text-sm font-medium dark:text-light mr-2 wrap-break-word">
           {task.title}
         </p>
       </div>

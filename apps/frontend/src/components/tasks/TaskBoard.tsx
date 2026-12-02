@@ -858,9 +858,9 @@ const TaskBoard = ({ projectTitle, userId }: TaskBoardProps) => {
             </div>
 
           {effectiveLoading ? (
-            <div className="flex-grow flex gap-4 overflow-x-auto pb-4 px-2">
+            <div className="grow flex gap-4 overflow-x-auto pb-4 px-2">
               {columns.map((col) => (
-                <div key={col.id} className="w-full sm:w-[270px] flex-shrink-0">
+                <div key={col.id} className="w-full sm:w-67.5 shrink-0">
                   <ColumnContainer
                     column={col}
                     tasks={[]}
@@ -894,7 +894,7 @@ const TaskBoard = ({ projectTitle, userId }: TaskBoardProps) => {
               onDragEnd={onDragEnd}
               onDragOver={onDragOver}
             >
-              <div className="flex-grow flex gap-4 overflow-x-auto pb-4 px-2">
+              <div className="grow flex gap-4 overflow-x-auto pb-4 px-2">
                 <SortableContext
                   items={columnsId}
                   strategy={horizontalListSortingStrategy}
@@ -945,7 +945,7 @@ const TaskBoard = ({ projectTitle, userId }: TaskBoardProps) => {
                 </SortableContext>
                 
                 {/* Add new column button/form */}
-                <div className="w-full sm:w-[270px] flex-shrink-0">
+                <div className="w-full sm:w-67.5 shrink-0">
                   {isAddingColumn ? (
                     <div className="bg-gray-500 dark:bg-gray-800 s rounded-lg p-3 w-full flex flex-col gap-2">
                       <input
