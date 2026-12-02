@@ -42,7 +42,7 @@ jobs:
           cache: pnpm
 
       - name: Setup Expo
-        uses: expo/expo-action@v1
+        uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}

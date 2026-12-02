@@ -65,31 +65,6 @@ const Sidebar = ({ closeSidebar, userId }: SidebarProps) => {
         color: "#2b7860", // Graminate Green
         subItems: [],
       },
-      {
-        icon: "contacts",
-        label: "CRM",
-        section: "CRM",
-        basePath: `/${currentUserId}/crm`,
-        color: "#6366F1", // Indigo
-        subItems: [
-          {
-            label: "Contacts",
-            route: `/${currentUserId}/crm?view=contacts`,
-          },
-          {
-            label: "Companies",
-            route: `/${currentUserId}/crm?view=companies`,
-          },
-          {
-            label: "Contracts",
-            route: `/${currentUserId}/crm?view=contracts`,
-          },
-          {
-            label: "Projects",
-            route: `/${currentUserId}/crm?view=tasks`,
-          },
-        ],
-      },
     ];
 
     if (userType === "Producer") {
@@ -176,10 +151,6 @@ const Sidebar = ({ closeSidebar, userId }: SidebarProps) => {
           {
             label: "Loans",
             route: `/${currentUserId}/finance_loans`,
-          },
-          {
-            label: "Receipts",
-            route: `/${currentUserId}/finance_receipts`,
           },
         ],
       },

@@ -2,7 +2,6 @@ import { FormField } from "@/components/form/BottomDrawer";
 
 // DASHBOARD WIDGET CONFIGURATIONS
 export const ALL_AVAILABLE_WIDGETS = [
-  { id: "Task Calendar", name: "Task Calendar", requiredSubType: null },
   { id: "Trend Graph", name: "Financial Trend Graph", requiredSubType: null },
   {
     id: "Compare Graph",
@@ -20,19 +19,9 @@ export const ALL_AVAILABLE_WIDGETS = [
     requiredSubType: null,
   },
   {
-    id: "Poultry Task Manager",
-    name: "Poultry Task Manager",
-    requiredSubType: "Poultry",
-  },
-  {
     id: "Poultry Inventory Stock",
     name: "Poultry Storage & Inventory",
     requiredSubType: "Poultry",
-  },
-  {
-    id: "Apiculture Task Manager",
-    name: "Apiculture Task Manager",
-    requiredSubType: "Apiculture",
   },
   {
     id: "Apiculture Inventory Stock",
@@ -40,286 +29,14 @@ export const ALL_AVAILABLE_WIDGETS = [
     requiredSubType: "Apiculture",
   },
   {
-    id: "Cattle Rearing Task Manager",
-    name: "Cattle Rearing Task Manager",
-    requiredSubType: "Cattle Rearing",
-  },
-  {
     id: "Cattle Rearing Inventory Stock",
     name: "Cattle Rearing Storage & Inventory",
     requiredSubType: "Cattle Rearing",
   },
   {
-    id: "Floriculture Task Manager",
-    name: "Floriculture Task Manager",
-    requiredSubType: "Floriculture",
-  },
-  {
     id: "Floriculture Inventory Stock",
     name: "Floriculture Storage & Inventory",
     requiredSubType: "Floriculture",
-  },
-];
-
-// CRM FORM CONFIGURATIONS (Contacts, Companies, Contracts)
-export type ContactFormData = {
-  first_name: string;
-  last_name: string;
-  email: string;
-  phone_number: string;
-  type: string;
-  address_line_1: string;
-  address_line_2: string;
-  city: string;
-  state: string;
-  postal_code: string;
-};
-
-export type CompanyFormData = {
-  company_name: string;
-  contact_person: string;
-  email: string;
-  phone_number: string;
-  type: string;
-  address_line_1: string;
-  address_line_2: string;
-  city: string;
-  state: string;
-  postal_code: string;
-  website: string;
-  industry: string;
-};
-
-export type ContractFormData = {
-  deal_name: string;
-  partner: string;
-  amount: string;
-  stage: string;
-  start_date: string;
-  end_date: string;
-  category: string;
-  priority: string;
-};
-
-export type TaskFormData = {
-  project: string;
-};
-
-export type ReceiptFormData = {
-  title: string;
-  receiptNumber: string;
-  billTo: string;
-  dueDate: string;
-  notes: string;
-  tax: string;
-  discount: string;
-  shipping: string;
-  items: any[];
-  linked_sale_id: number | null;
-};
-
-export const CONTACT_TYPES = [
-  "Customer",
-  "Supplier",
-  "Lead",
-  "Partner",
-  "Employee",
-  "Other",
-];
-
-export const COMPANY_TYPES = ["Supplier", "Distributor", "Factory", "Buyer", "Other"];
-
-export const CONTRACT_STATUS = [
-  "Prospecting",
-  "Proposal Sent",
-  "Negotiation",
-  "Won",
-  "Lost",
-  "On Hold",
-];
-
-export const PRIORITY_LEVELS = ["Low", "Medium", "High"];
-
-export const CONTACT_FIELDS: FormField[] = [
-  {
-    name: "first_name",
-    label: "First Name",
-    type: "text",
-    icon: "account",
-    halfWidth: true,
-    required: true,
-  },
-  { name: "last_name", label: "Last Name", type: "text", halfWidth: true },
-  { name: "email", label: "Email", type: "email", icon: "email" },
-  { name: "phone_number", label: "Phone Number", type: "phone", icon: "phone" },
-  {
-    name: "type",
-    label: "Contact Type",
-    type: "dropdown",
-    items: CONTACT_TYPES,
-    icon: "contacts",
-    required: true,
-  },
-  {
-    name: "address_line_1",
-    label: "Address Line 1",
-    type: "text",
-    icon: "pin",
-    required: true,
-  },
-  { name: "address_line_2", label: "Address Line 2", type: "text" },
-  {
-    name: "city",
-    label: "City",
-    type: "text",
-    icon: "city",
-    halfWidth: true,
-    required: true,
-  },
-  {
-    name: "state",
-    label: "State",
-    type: "text",
-    icon: "map",
-    halfWidth: true,
-    required: true,
-  },
-  {
-    name: "postal_code",
-    label: "Postal Code",
-    type: "text",
-    icon: "tag",
-    required: true,
-  },
-];
-
-export const COMPANY_FIELDS: FormField[] = [
-  {
-    name: "company_name",
-    label: "Company Name",
-    type: "text",
-    icon: "domain",
-    required: true,
-  },
-  {
-    name: "contact_person",
-    label: "Contact Person",
-    type: "text",
-    icon: "account",
-    required: true,
-  },
-  {
-    name: "email",
-    label: "Email",
-    type: "email",
-    icon: "email",
-    halfWidth: true,
-  },
-  {
-    name: "phone_number",
-    label: "Phone Number",
-    type: "phone",
-    icon: "phone",
-    halfWidth: true,
-  },
-  {
-    name: "type",
-    label: "Company Type",
-    type: "dropdown",
-    items: COMPANY_TYPES,
-    icon: "factory",
-    required: true,
-  },
-  {
-    name: "address_line_1",
-    label: "Address Line 1",
-    type: "text",
-    icon: "pin",
-    required: true,
-  },
-  { name: "address_line_2", label: "Address Line 2", type: "text" },
-  {
-    name: "city",
-    label: "City",
-    type: "text",
-    icon: "city",
-    halfWidth: true,
-    required: true,
-  },
-  {
-    name: "state",
-    label: "State",
-    type: "text",
-    icon: "map",
-    halfWidth: true,
-    required: true,
-  },
-  {
-    name: "postal_code",
-    label: "Postal Code",
-    type: "text",
-    icon: "tag",
-    required: true,
-  },
-  { name: "website", label: "Website", type: "text", icon: "web", halfWidth: true },
-  {
-    name: "industry",
-    label: "Industry",
-    type: "text",
-    icon: "factory",
-    halfWidth: true,
-  },
-];
-
-export const CONTRACT_FIELDS: FormField[] = [
-  {
-    name: "deal_name",
-    label: "Contract Title",
-    type: "text",
-    icon: "file-document",
-    required: true,
-  },
-  {
-    name: "partner",
-    label: "Contract With (Partner)",
-    type: "text",
-    icon: "handshake",
-  },
-  {
-    name: "stage",
-    label: "Contract Stage",
-    type: "dropdown",
-    items: CONTRACT_STATUS,
-    icon: "stairs",
-    required: true,
-  },
-  {
-    name: "amount",
-    label: "Amount (₹)",
-    type: "number",
-    icon: "currency-inr",
-    required: true,
-  },
-  {
-    name: "start_date",
-    label: "Start Date",
-    type: "date",
-    required: true,
-    halfWidth: true,
-  },
-  {
-    name: "end_date",
-    label: "End Date (Optional)",
-    type: "date",
-    halfWidth: true,
-  },
-  { name: "category", label: "Category", type: "text" },
-  {
-    name: "priority",
-    label: "Priority",
-    type: "dropdown",
-    items: PRIORITY_LEVELS,
-    icon: "flag",
   },
 ];
 
@@ -686,22 +403,7 @@ export const SALES_FIELDS: FormField[] = [
   { name: "occupation", label: "Occupation", type: "autocomplete", icon: "briefcase" },
 ];
 
-// CRM TASK CONFIGURATION
-export const TASK_FIELDS: FormField[] = [
-  { name: "project", label: "Project Name / Task Category", type: "autocomplete", icon: "briefcase", required: true },
-];
 
-// RECEIPT CONFIGURATION
-export const RECEIPT_FIELDS: FormField[] = [
-  { name: "title", label: "Invoice Title", type: "text", icon: "file-document", required: true },
-  { name: "billTo", label: "Bill To", type: "text", icon: "account", halfWidth: true, required: true },
-  { name: "dueDate", label: "Due Date", type: "date", icon: "calendar", halfWidth: true, required: true }, { name: "linked_sale_id", label: "Link to Sale (Optional)", type: "dropdown", icon: "link" },
-  { name: "receiptNumber", label: "Receipt Number (Optional)", type: "text", icon: "pound" },
-  { name: "tax", label: "Tax (%)", type: "number", icon: "percent", halfWidth: true },
-  { name: "discount", label: "Discount (₹)", type: "number", icon: "tag", halfWidth: true },
-  { name: "shipping", label: "Shipping (₹)", type: "number", icon: "truck-delivery", halfWidth: true },
-  { name: "notes", label: "Notes", type: "text", icon: "note-text", multiline: true },
-];
 
 // APICULTURE HIVE CONFIGURATIONS
 export const VENTILATION_STATUS = [
@@ -762,27 +464,6 @@ export const SALES_FIELDS_WITH_ITEMS: FormField[] = [
   }
 ];
 
-// UPDATED RECEIPT FIELDS WITH DYNAMIC LIST
-export const RECEIPT_FIELDS_WITH_ITEMS: FormField[] = [
-  { name: "title", label: "Invoice Title", type: "text", icon: "file-document", required: true },
-  { name: "billTo", label: "Bill To", type: "text", icon: "account", halfWidth: true, required: true },
-  { name: "dueDate", label: "Due Date", type: "date", icon: "calendar", halfWidth: true, required: true }, { name: "linked_sale_id", label: "Link to Sale (Optional)", type: "dropdown", icon: "link" },
-  { name: "receiptNumber", label: "Receipt Number (Optional)", type: "text", icon: "pound" },
-  {
-    name: "items",
-    label: "Items",
-    type: "dynamic-list",
-    subFields: [
-      { name: "description", label: "Description", type: "text", icon: "text" },
-      { name: "quantity", label: "Qty", type: "number", icon: "numeric", halfWidth: true },
-      { name: "price", label: "Price", type: "number", icon: "currency-inr", halfWidth: true },
-    ]
-  },
-  { name: "tax", label: "Tax (%)", type: "number", icon: "percent", halfWidth: true },
-  { name: "discount", label: "Discount (₹)", type: "number", icon: "tag", halfWidth: true },
-  { name: "shipping", label: "Shipping (₹)", type: "number", icon: "truck-delivery", halfWidth: true },
-  { name: "notes", label: "Notes", type: "text", icon: "note-text", multiline: true },
-];
 
 export type FloricultureFormData = {
   flower_name: string;

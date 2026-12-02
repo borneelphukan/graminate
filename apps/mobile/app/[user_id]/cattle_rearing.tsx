@@ -1,6 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
 import BudgetCard from "@/components/cards/BudgetCard";
-import ProjectTaskBoard from "@/components/tasks/ProjectTaskBoard";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
 import { BottomDrawer } from "@/components/form/BottomDrawer";
 import { CATTLE_FIELDS, CattleFormData } from "@/constants/formConfigs";
@@ -386,24 +385,6 @@ const CattleRearingScreen = () => {
           )}
         </View>
 
-        <View className="mt-8 pt-8 border-t border-[rgba(128,128,128,0.2)]">
-          <View className="px-4 mb-4">
-            <Text className="font-bold">
-              Your Cattle Rearing Tasks
-            </Text>
-            <Text className="text-gray-500 mt-1">
-              All your cattle rearing tasks visualized
-            </Text>
-          </View>
-          <View className="rounded-3xl py-4 mx-4">
-            {numericUserId > 0 && (
-              <ProjectTaskBoard
-                userId={numericUserId}
-                projectTitle="Cattle Rearing"
-              />
-            )}
-          </View>
-        </View>
 
         <View className="px-4 gap-4 mt-4 pb-8">
           {user_id && (

@@ -1,6 +1,5 @@
 import CompareGraph from "@/components/cards/CompareGraph";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
-import TaskManager from "@/components/cards/TaskManager";
 import TrendGraph from "@/components/cards/TrendGraph";
 import { ALL_AVAILABLE_WIDGETS } from "@/constants/formConfigs";
 import { BottomDrawer } from "@/components/form/BottomDrawer";
@@ -22,7 +21,6 @@ import {
   ScrollView,
   View,
 } from "react-native";
-import Calendar from "@/components/calendar";
 import {
   ActivityIndicator,
   Button,
@@ -672,8 +670,6 @@ const DashboardScreen = () => {
               <ActivityIndicator size="large" />
             ) : (
               widgets.map((widgetName) => {
-                if (widgetName === "Task Calendar")
-                  return <Calendar key={widgetName} userId={user_id} />;
                 if (widgetName === "Trend Graph")
                   return (
                     <TrendGraph
@@ -696,14 +692,6 @@ const DashboardScreen = () => {
                   widgetName.startsWith(subType)
                 );
                 if (subTypeMatch) {
-                  if (widgetName.endsWith("Task Manager"))
-                    return (
-                      <TaskManager
-                        key={widgetName}
-                        userId={parseInt(user_id!, 10)}
-                        projectType={subTypeMatch}
-                      />
-                    );
                   if (widgetName.endsWith("Inventory Stock"))
                     return (
                       <WarehouseWidget

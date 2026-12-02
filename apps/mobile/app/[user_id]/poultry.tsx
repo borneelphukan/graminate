@@ -1,6 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
 import BudgetCard from "@/components/cards/BudgetCard";
-import ProjectTaskBoard from "@/components/tasks/ProjectTaskBoard";
 import WarehouseWidget from "@/components/cards/WarehouseWidget";
 import { FLOCK_FIELDS, FlockFormData } from "@/constants/formConfigs";
 import { BottomDrawer } from "@/components/form/BottomDrawer";
@@ -428,19 +427,6 @@ const PoultryScreen = () => {
               No flocks found. Tap &apos;+&apos; to get started.
             </Text>
           )}
-        </View>
-        <View className="mt-8 pt-8 border-t border-gray-500/20">
-          <View className="px-4 mb-4">
-            <Text className="font-bold">Your Poultry Tasks</Text>
-            <Text className="text-dark dark:text-lightmt-1">
-              All your poultry tasks visualized
-            </Text>
-          </View>
-          <View className="rounded-3xl py-4 mx-4">
-            {numericUserId > 0 && (
-              <ProjectTaskBoard userId={numericUserId} projectTitle="Poultry" />
-            )}
-          </View>
         </View>
 
         <View className="px-4 gap-4 mt-4 pb-8">
